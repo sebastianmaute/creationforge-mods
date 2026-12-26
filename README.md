@@ -1,16 +1,23 @@
 # Creation Forge — Dwarf Fortress mods
 
-A cheat/QoL mod family for **Dwarf Fortress** (v52.01+). A base "Creation Forge" workshop mod
-plus additive add-on packs, most built with DF's **vanilla Lua raw generation** (not DFHack).
+Cheat and quality-of-life mods for **Dwarf Fortress** (v52.01+). The base mod adds the
+Creation Forge and Training Forge workshops. Thirteen add-on packs extend it with more items, materials and
+bundles.
 
-Base + 13 packs are on the Steam Workshop:
-[base item `2898393468`](https://steamcommunity.com/sharedfiles/filedetails/?id=2898393468) ·
-[collection `3758458696`](https://steamcommunity.com/sharedfiles/filedetails/?id=3758458696).
-This repo is the mod **source**.
+## Install
 
-## Layout
+**On Steam:** subscribe to the [base mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2898393468)
+and any packs from the [collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3758458696).
 
-Each folder is a self-contained DF mod (`info.txt` + `scripts/` and/or raw `objects/`).
+**By hand:** copy the folders you want into DF's `mods/` directory, base first.
+
+Then enable the mods when you create a **new world**, with the base above the packs. They can't be added to an
+existing world. Don't use a Workshop copy and a manual copy of the same mod together.
+[`INSTALL.md`](INSTALL.md) has the folder paths, load order, checks and troubleshooting.
+
+## Mods in this repository
+
+This repository holds the **source**. Each folder is a self-contained DF mod (`info.txt` + `scripts/` and/or raw `objects/`).
 
 | Folder | What it adds |
 |---|---|
@@ -31,7 +38,7 @@ Each folder is a self-contained DF mod (`info.txt` + `scripts/` and/or raw `obje
 | `creationforge_curses` | Craftable poisons — ingested brews + contact-venom powder. *Experimental.* |
 | `creationforge_addon_template` | Copy-me skeleton for a new add-on pack. |
 
-## Architecture
+## How the packs work
 
 - **Base + additive packs.** A pack ships **only** `scripts/` — reactions/items on the base
   building (`[BUILDING:CREATION_FORGE:NONE]`) stamped `[FORTRESS_MODE_ENABLED]`, so no entity
@@ -39,12 +46,6 @@ Each folder is a self-contained DF mod (`info.txt` + `scripts/` and/or raw `obje
 - **Load order.** Each pack's `info.txt` declares `[REQUIRES_ID:creationforge]` +
   `[REQUIRES_ID_BEFORE_ME:creationforge]`, so it loads after the base and reuses its building ids.
 - Namespace every pack's ids; reuse a base submenu (`[CATEGORY:TOOLS]`, …) or declare your own.
-
-## Install
-
-Copy the folders you want into DF's `mods/` directory (base first), enable them per-world at
-worldgen. Full walkthrough — install paths, load order, enable, verify, troubleshoot — in
-[`INSTALL.md`](INSTALL.md).
 
 ## Notes
 
